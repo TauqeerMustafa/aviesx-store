@@ -1,9 +1,2 @@
-const P=[['Essential T-Shirt',1499,'e-essential-tee.jpg'],['Pure Cotton T-Shirt',1599,'e-pure-cotton-tee.jpg'],['Premium T-Shirt',2999,'e-premium-tee.jpg'],['Oversized Drop-Shoulder T-Shirt',1899,'e-oversized-tee.jpg'],['Long Sleeve Shirt',1599,'e-long-sleeve.jpg'],['Polo Shirt',1999,'e-polo.jpg'],['Hoodie',2999,'e-hoodie.jpg'],['Premium Hoodie',4499,'e-premium-hoodie.jpg'],['Zipper Hoodie',3299,'e-zipper-hoodie.jpg'],['Sweatshirt',2499,'e-sweatshirt.jpg'],['Drifit T-Shirt',2199,'e-drifit-tee.jpg'],['Tank Top',1299,'e-tank-top.jpg'],['Kids T-Shirt',999,'e-kids-tee.jpg']];
-export default function Home(){return(<main>
-<header className="top"><img src="/logo-lockup.png" alt="AVIESX" className="logo"/><nav><a href="#shop">Shop All</a><a href="#shop">T-Shirts</a><a href="#shop">Hoodies</a><a href="https://wa.me/923356701199">WhatsApp</a></nav></header>
-<section className="hero"><div><h1>AVIESX</h1><p>Premium clothing for him and her. Cash on delivery across Pakistan.</p><a className="btn" href="#shop">SHOP NOW</a></div><img src="/hero-men.jpg" alt="Aviesx men"/><img src="/hero-women.jpg" alt="Aviesx women"/></section>
-<section className="trust"><span>Cash on Delivery</span><span>Nationwide Delivery</span><span>Premium Quality</span><span>Easy WhatsApp Order</span></section>
-<h2 id="shop" className="h">SHOP ALL</h2>
-<section className="grid">{P.map(([n,p,img])=>(<article key={n} className="card"><img src={'/products/'+img} alt={n}/><h3>{n}</h3><p className="price">Rs {p.toLocaleString()}</p><p className="sizes">S M L XL XXL</p><a className="btn" href={'https://wa.me/923356701199?text='+encodeURIComponent('Assalam o Alaikum, I want to order: '+n+' - Rs '+p)}>ORDER ON WHATSAPP</a></article>))}</section>
-<footer><img src="/logo-lockup-white.png" alt="AVIESX" className="logo"/><p>323 Industrial Area, I-9/4 Islamabad - 0335 6701199 - info@aviesx.com</p><p>AVIESX - Cash on delivery across Pakistan</p></footer>
-</main>)}
+import fs from 'fs';import path from 'path';
+export default function Home(){const html=fs.readFileSync(path.join(process.cwd(),'store.html'),'utf8');const body=html.match(/<body[^>]*>([\s\S]*)<\/body>/i)?.[1]||html;const head=html.match(/<head[^>]*>([\s\S]*)<\/head>/i)?.[1]||'';return(<div dangerouslySetInnerHTML={{__html:head+body}}/>)}
