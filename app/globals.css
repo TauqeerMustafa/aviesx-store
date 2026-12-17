@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap');
+*{box-sizing:border-box}body{margin:0;font-family:Orbitron,Arial,sans-serif;color:#111;background:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:9}
+.logo{height:42px}.top nav a{margin-left:22px;color:#111;text-decoration:none;font-size:13px;letter-spacing:2px}
+.hero{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:0;background:#0a0a0a;color:#fff}
+.hero div{padding:48px}.hero h1{font-size:56px;letter-spacing:8px;margin:0}.hero img{width:100%;height:520px;object-fit:cover}
+.btn{display:inline-block;background:#111;color:#fff;padding:12px 20px;text-decoration:none;letter-spacing:2px;font-size:12px}
+.hero .btn{background:#fff;color:#111}.trust{display:flex;gap:28px;justify-content:center;padding:18px;flex-wrap:wrap;font-size:12px;letter-spacing:1px}
+.h{text-align:center;letter-spacing:6px;margin:36px 0 8px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;padding:28px;max-width:1280px;margin:auto}
+.card{border:1px solid #eee;padding:14px}.card img{width:100%;height:340px;object-fit:cover}.price{font-weight:800}.sizes{color:#666;font-size:12px}
+footer{background:#0a0a0a;color:#fff;text-align:center;padding:40px}footer .logo{height:52px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero img{height:320px}.top nav{display:none}}
