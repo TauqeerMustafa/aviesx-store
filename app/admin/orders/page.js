@@ -1,0 +1,4 @@
+'use client';import {useEffect,useState} from 'react';
+export default function Admin(){const [orders,setOrders]=useState([]);useEffect(()=>{fetch('/api/orders').then(r=>r.json()).then(d=>setOrders(Array.isArray(d)?d:d.orders||[]))},[]);
+async function set(id,status){await fetch('/api/orders/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,status})});setOrders(o=>o.map(x=>((x.id||x.orderId)===id?{...x,status}:x)))}
+return(<main style={{fontFamily:'Arial',padding:24}}><h1>AVIESX Orders</h1>{orders.map(o=>(<div key={o.id||o.orderId} style={{border:'1px solid #ddd',padding:16,marginBottom:12}}><b>{o.id||o.orderId}</b> — {o.status||'Placed'}<pre>{JSON.stringify(o,null,2)}</pre>{['Confirmed','Shipped','Delivered','Cancelled'].map(s=>(<button key={s} onClick={()=>set(o.id||o.orderId,s)} style={{marginRight:8}}>{s}</button>))}</div>))}</main>)}
