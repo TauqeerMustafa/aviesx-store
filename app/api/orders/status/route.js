@@ -1,0 +1,2 @@
+import fs from 'fs';const FILE='/tmp/aviesx-orders.json';
+export async function POST(req){const {id,status}=await req.json();let all=[];try{all=JSON.parse(fs.readFileSync(FILE,'utf8'))}catch{};const o=all.find(x=>x.id===id||x.orderId===id);if(!o)return Response.json({ok:false,error:'not found'},{status:404});o.status=status;fs.writeFileSync(FILE,JSON.stringify(all,null,2));return Response.json({ok:true,id,status})}
